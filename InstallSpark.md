@@ -1,0 +1,1 @@
+docker build -t de-toolbox -f e:\dev\DE\src\dataengineer_toolbox\docker\DockerFile e:\dev\DE\src\dataengineer_toolbox
