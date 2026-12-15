@@ -59,12 +59,44 @@ class Context:
 
 class PlatformFactory:
     @staticmethod
-    def create_platform(platform_type: PlatformType, spark=None, dbutils=None):
+    def create_platform(platform_type: PlatformType, spark=None, sparkutils=None):
         """Factory method to create platform instances."""
         if platform_type == PlatformType.DATABRICKS:
-            return DatabricksPlatform(spark, dbutils)
+            if sparkutils is None:
+                from pyspark.dbutils import DBUtils
+                sparkutils = DBUtils(spark)
+            return DatabricksPlatform(spark, sparkutils)
         elif platform_type == PlatformType.FABRIC:
-            # Implement Fabric platform initialization here
-            return FabricPlatform(spark, dbutils)
+            if sparkutils is None:
+                from notebookutils import mssparkutils
+                sparkutils = mssparkutils
+            return FabricPlatform(spark, sparkutils)
         else:
             raise ValueError(f"Unsupported platform type: {platform_type}")
+
+    @staticmethod
+    def create_context(spark=None, logger=None):
+        """Detect the runtime and create a context for its platform."""
+        import logging
+        import os
+
+        if os.environ.get("DATABRICKS_RUNTIME_VERSION"):
+            platform_type = PlatformType.DATABRICKS
+            sparkutils = None
+        else:
+            try:
+                from notebookutils import mssparkutils
+            except ImportError as exc:
+                raise RuntimeError("Unsupported runtime: expected Fabric or Databricks") from exc
+            platform_type = PlatformType.FABRIC
+            sparkutils = mssparkutils
+
+        if spark is None:
+            from pyspark.sql import SparkSession
+            spark = SparkSession.getActiveSession()
+            if spark is None:
+                raise RuntimeError("No active Spark session found")
+
+        platform = PlatformFactory.create_platform(platform_type, spark, sparkutils)
+        return Context(platform, logger if logger is not None else logging.getLogger(__name__))
+        
