@@ -6,6 +6,35 @@ across the application.
 """
 
 from typing import Optional, Any, Dict
+from dataclasses import dataclass, field
+from ..model.data_io_model import DataIOModel
+
+@dataclass
+class DataFrameInfo:
+    name: str
+    vtable: DataIOModel
+
+@dataclass
+class TableSourceDict:
+    """
+    Example :
+
+    """
+    tables: Dict[str, DataFrameInfo] = field(default_factory=dict)
+
+    def __init__(self, **kwargs: dict[str, Any]) -> None:
+        """Deserialize raw {"name": ..., "table": ...} dicts into DataFrameInfo objects."""
+        self.tables = {key: DataFrameInfo(**value) for key, value in kwargs.items()}
+
+    def append(self, **kwargs: dict[str, Any]) -> None:
+        """Merge additional {"name": ..., "table": ...} entries into tables."""
+        self.tables.update({key: DataFrameInfo(**value) for key, value in kwargs.items()})
+
+    def append_or_overwrite(self, **kwargs: dict[str, Any]) -> None:
+        """Add new keys, or overwrite the DataFrameInfo of keys that already exist."""
+        for key, value in kwargs.items():
+            self.tables[key] = DataFrameInfo(**value)
+
 
 
 class DataLoader:

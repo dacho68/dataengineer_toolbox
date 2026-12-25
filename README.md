@@ -1,19 +1,24 @@
 # DataEngineerToolbox
-1. Set up virtual environment
+1. Set up virtual environment with python 3.13
 ```
-python -m venv venv
-venv\Scripts\activate
+>uv venv --python 3.13 .venv
+>.venv\Scripts\activate
 ```
-2. Install build dependencies
+2. Install pip
+```
+python -m ensurepip --upgrade
+```
+
+3. Install build dependencies
 
 ```
 pip install build
 ```
-3. Install package dependencies
+4. Install package dependencies
 ```
 pip install -e .
 ```
-4. Build the wheel
+5. Build the wheel
 ```
 python -m build
 ```
@@ -22,7 +27,7 @@ This will generate two files in the dist folder:
 - dataeng_toolbox-0.1.0.tar.gz (source distribution)
 - dataeng_toolbox-0.1.0-py3-none-any.whl (wheel)
 
-5. (Optional) Publish to PyPI
+6. (Optional) Publish to PyPI
 
 ```
 pip install twine
@@ -43,3 +48,6 @@ pytest tests\test_vtable_serialization.py::TestVTableListSerialization
 
 ## Run specific test method
 pytest tests\test_vtable_serialization.py::TestVTableListSerialization::test_dumps_returns_string
+
+7. (Optional) install development environment
+pip install -r .\requirement_dev.txt

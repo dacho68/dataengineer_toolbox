@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dataeng_toolbox.model import VTableModel
+from dataeng_toolbox.model.data_io_model import VTableModel
 
 
 def create_vtable_models() -> List[VTableModel]:

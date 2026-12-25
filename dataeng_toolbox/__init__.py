@@ -8,6 +8,6 @@ __version__ = "0.1.0"
 __author__ = "Your Name"
 __email__ = "your.email@example.com"
 
-from .data_loader import DataLoader
+from .core.data_loader import DataLoader
 
 __all__ = ["DataLoader"]

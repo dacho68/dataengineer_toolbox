@@ -28,3 +28,11 @@ def get_logger(name: str, level: int = logging.INFO) -> logging.Logger:
     
     logger.setLevel(level)
     return logger
+
+
+def snake_to_lower_camel(snake_str):
+    # Split the snake case string into words and iterate over them
+    words = snake_str.lower().split("_")
+    # Capitalize the first letter of each word except the first one
+    camel_case_str = words[0] + "".join(word.capitalize() for word in words[1:])
+    return camel_case_str
